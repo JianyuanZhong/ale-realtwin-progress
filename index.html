@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ALE · RealTwin 生产进度</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f2f5f4;color:#122e35;font:15px/1.65 system-ui,sans-serif;max-width:1120px;padding:30px 4%}header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{border-bottom:1px solid #bdcecd;padding-bottom:16px}strong{letter-spacing:2px}small,p,footer{color:#536c71;font-size:13px}h1{font-size:clamp(26px,4vw,42px);margin:26px 0 5px;letter-spacing:-1px}nav{justify-content:flex-start;margin:20px 0}button{cursor:pointer;padding:9px 18px;background:white;border:1px solid #c9d8d6;border-radius:24px;color:inherit;font:inherit}button[aria-pressed=true],.hero{background:#113940;color:white}.hero,article{border-radius:16px;padding:22px 25px}.hero p{color:#c5e3df}.hero b{font-size:42px;color:#85f0ce}section{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}article{background:white;border:1px solid #dce5e3;min-width:0}h2{font-size:17px;margin:0 0 14px}.row{display:grid;grid-template-columns:110px 1fr 38px;align-items:center;gap:10px;margin:9px 0;font-size:14px}.row b{text-align:right}i{display:block;background:#e8eeed;border-radius:5px;height:9px;overflow:hidden}em{display:block;background:#108576;height:100%}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}td,th{padding:9px 2px;border-bottom:1px solid #e2eaea}td:first-child,th:first-child{text-align:left}footer{margin:25px 0}code{overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer} @media(max-width:710px){section{grid-template-columns:1fr}article,.hero{padding:17px}body{padding:18px 4%}button{padding:6px 11px}}
+</style>
+<header><strong>ALE　/　RealTwin</strong><small>快照 · 2026-12-20 11:21 北京时间</small></header>
+<h1>新题生产进度</h1>
+<div>全量规划　<strong>1,170</strong> 道初始候选 · 234 个方向 × 5 种题型</div>
+<p>材料直接匹配 103 个方向，邻近可迁移 21 个，待补材料 8 个，冻结 102 个。另有 13 个方向隔离，不计入规划。补题额度 702 道另计。</p>
+<nav><button>正式首波 · 16</button><button>Pilot · 5</button><button>历史归档</button></nav>
+<main></main><footer>仅公开汇总及匿名编号。人工签核前不晋升 ALE_GOLD。Drive 仅显示同步回执。<br>页面为定时快照，时间以页首为准。</footer>
+<script>
+const batches=[{"rows": [[[false, false, false, false, false, false, false], 5, [], null, false, false, false, false, false], [[false, false, false, false, false, false, false], 5, [], null, false, false, false, false, false]], "cost": null, "live": true, "hold": false, "sync": true}, {"rows": [[[true, true, true, true, true, true, true], 3, [[0, 1.0, false]], 0.0726, false, true, true, false, true], [[true, true, true, true, true, true, true], 1, [[0, 0.0, true], [1, 1.0, false]], 0.0906, true, true, true, false, false], [[true, true, true, true, true, true, true], 3, [[0, 1.0, false]], 0.0812, false, true, true, false, true], [[true, true, true, true, true, true, true], 3, [[0, 1.0, true]], 0.0849, false, true, true, false, true], [[true, true, true, true, true, true, true], 4, [[0, 0.0, true], [1, 0.89796, false], [2, 0.967566, false]], 0.0613, false, true, true, false, false]], "cost": 12.1475, "live": false, "hold": false, "sync": true}],buttons=[...document.querySelectorAll('button')],main=document.querySelector('main')
+function show(k){
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===k))
+if(k===2){main.innerHTML='<article><h2>历史批次 · 不计入新题产量</h2><p>SLE 克隆审计　<code>archived_sle_clone_audit</code></p>历史撤销样本 5 道，查重回归拦截 5 道。<hr><p>早期纯合成　<code>archived_legacy_synthetic</code></p>历史产量未导入。</article>';return}
+const {rows:r,live,hold,cost,sync}=batches[k],N=k?5:16,n=j=>r.filter(x=>x[j]).length,ids=j=>r.flatMap((x,i)=>x[j]?[(k?'P':'W')+String(i+1).padStart(2,'0')]:[]).join(' · ')||'暂无'
+const bar=(l,v,t=N)=>`<div class=row><span>${l}</span><i><em style="width:${100*v/(t||1)}%"></em></i><b>${v}</b></div>`
+const stages=['S4 设计','S5 查重','S7 验证','S7b 反捷径','S6 定级','S8a 初审','S9 终检'],cs=r.map(x=>x[3]).filter(x=>x!=null)
+main.innerHTML=`<div class=hero><div class=line><span>${k?'PILOT　ale-newgen-20261220':'ACTIVE　ale-newgen-w01-20261220'}</span><span>${hold?'暂停 · 待复核':live?'生产中':n(5)==N?'已结束':'服务未运行'}</span></div>
+<div><b>${n(5)}</b> / ${N} 道已完成分流</div>
+<div class=line><span>已启动 ${r.length}　待启动 ${N-r.length}　异常 ${n(7)}</span><span>待签核 ${n(4)}　训练 ${n(8)}　Drive 已同步 ${n(6)}</span></div>
+<p>${k?'独立验证批次，不计入正式首波':'A 直接匹配 13 · B 邻近迁移 3　/　CPU 12 · GPU 4'}　·　同步定时器${sync?'已启用':'未运行'}</p></div>
+<section><article><h2>阶段漏斗</h2>${stages.map((l,j)=>bar(l,r.filter(x=>x[0][j]).length)).join('')}<p>按当前版本统计。S6 含 Unknown，S8a 含需修订，S9 终检通过后仍需分流。</p></article>
+<article><h2>难度分布</h2>${['D4','D3','D2','D1','Unknown'].map((l,j)=>bar(l,r.filter(x=>x[1]==j).length)).join('')}<p>D1 通过审核后转训练。超时不直接定为 D4。</p><h2>待专家签核 · ${n(4)}</h2><small>PENDING_EXPERT_SIGNOFF</small><div>${ids(4)}</div></article>
+<article><h2>S6 模型实测</h2><table><tr><th>模型</th><th>次数</th><th>均分</th><th>超时率</th></tr>${['Gemini','Claude','Codex'].map((name,j)=>{const a=r.flatMap(x=>x[2]).filter(p=>p[0]==j),v=a.filter(p=>p[1]!=null);return '<tr><td>'+name+'</td><td>'+a.length+'</td><td>'+(v.length?(v.reduce((s,p)=>s+p[1],0)/v.length).toFixed(4):'—')+'</td><td>'+(a.length?(100*a.filter(p=>p[2]).length/a.length).toFixed(1)+'%':'—')+'</td></tr>'}).join('')}</table><p>当前版本逐层调用，样本不同。均分仅计有分记录，超时按 solve_timeout 标记统计，含超时后获满分的记录。</p></article>
+<article><h2>SLE 最大余弦相似度</h2>${['＜ 0.05','0.05 – ＜ 0.10','0.10 – ＜ 0.20','≥ 0.20'].map((l,j)=>bar(l,cs.filter(v=>v>=[0,.05,.1,.2][j]&&v<[.05,.1,.2,Infinity][j]).length,cs.length)).join('')}<p>S5 样本 ${cs.length}　最大值 ${cs.length?Math.max(...cs).toFixed(4):'—'}</p></article></section>
+<article><h2>已上报费用 · USD</h2>Claude　${cost==null?'未上报':'$'+cost.toFixed(4)}　·　Gemini、Codex、归因　未上报<p>${k?'来自 Pilot 结项审计，Claude 7 次。':'Claude 已上报金额达到 $50 时暂停新调用，在途调用可能继续计费。'} 无法据此计算总成本。</p></article>`
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i));show(0)
+</script></html>
